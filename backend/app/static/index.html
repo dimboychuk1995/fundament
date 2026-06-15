@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tenant Onboarding</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="bg-shape bg-shape-a" aria-hidden="true"></div>
+  <div class="bg-shape bg-shape-b" aria-hidden="true"></div>
+
+  <main class="page">
+    <section class="panel intro">
+      <p class="kicker">MULTI-TENANT CONTROL PLANE</p>
+      <h1>Register And Login</h1>
+      <p class="subtitle">No framework UI. Create tenant and login with the same owner account.</p>
+      <div class="hint">
+        <p><strong>Endpoints:</strong> /api/v1/tenants/register and /api/v1/auth/login</p>
+        <p><strong>Status:</strong> <span id="apiStatus">Checking...</span></p>
+      </div>
+    </section>
+
+    <section class="panel form-wrap">
+      <div class="form-grid">
+        <form id="tenantForm" novalidate>
+          <h2>Create Tenant</h2>
+          <label for="company">Company</label>
+          <input id="company" name="company" required minlength="2" maxlength="150" placeholder="Acme Logistics">
+
+          <label for="full_name">Full Name</label>
+          <input id="full_name" name="full_name" required minlength="2" maxlength="120" placeholder="John Smith">
+
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" required minlength="5" maxlength="30" placeholder="+1 555 123 4567">
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required placeholder="owner@acme.com">
+
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" required minlength="8" maxlength="128" placeholder="At least 8 characters">
+
+          <label for="address">Address</label>
+          <textarea id="address" name="address" required minlength="4" maxlength="250" placeholder="221B Baker Street, London"></textarea>
+
+          <button type="submit" id="submitBtn">Create Tenant</button>
+        </form>
+
+        <form id="loginForm" novalidate>
+          <h2>Login</h2>
+          <label for="login_email">Email</label>
+          <input id="login_email" name="login_email" type="email" required placeholder="owner@acme.com">
+
+          <label for="login_password">Password</label>
+          <input id="login_password" name="login_password" type="password" required minlength="8" maxlength="128" placeholder="Your password">
+
+          <button type="submit" id="loginBtn">Login</button>
+        </form>
+      </div>
+
+      <div id="result" class="result" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
